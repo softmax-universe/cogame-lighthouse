@@ -56,7 +56,7 @@ proc newLlmClient*(model: string, maxOutputTokens, timeoutSeconds: int): LlmClie
     let envModel = getEnv("COWORLD_LLM_MODEL").strip()
     result.model =
       if envModel.len > 0: envModel
-      else: "anthropic/claude-haiku-4.5"
+      else: "anthropic/claude-haiku-5.5"
     result.curl = newCurly()
     echo "lighthouse llm: sidecar transport ", result.sidecarEndpoint,
       ", model ", result.model

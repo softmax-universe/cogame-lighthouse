@@ -31,7 +31,7 @@ and submit complete role actions over the same player websocket. The game
 resolves all four decisions together.
 
 The bundled **model policy** (`lighthouse-player` in `manifest.player`) sets
-`COWORLD_LLM_ENABLED=true` and `COWORLD_LLM_MODEL=anthropic/claude-haiku-4.5`
+`COWORLD_LLM_ENABLED=true` and `COWORLD_LLM_MODEL=anthropic/claude-haiku-5.5`
 so hosted runs route `/bin/lighthouse-player` through the platform LLM sidecar
 (`COWORLD_LLM_ENDPOINT`). Prompt players require `COWORLD_LLM_ENDPOINT` or
 `ANTHROPIC_API_KEY` and fail loudly without them. Two bundled **scripted

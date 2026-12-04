@@ -486,6 +486,15 @@ proc requestFor(client: LlmClient, system, user: string, slot: int):
   result.headers = headers
   if client.model == "anthropic/claude-haiku-5.5":
     body["thinking"] = %*{"type": "disabled"}
+    let schema = if slot == KeeperSeat:
+      %*{"type": "object", "additionalProperties": false, "required": ["transmit", "message"],
+        "properties": {"transmit": {"type": "boolean"}, "message": {"type": "string"},
+          "notes": {"type": "string"}}}
+    else:
+      %*{"type": "object", "additionalProperties": false, "required": ["move"],
+        "properties": {"move": {"type": "string", "enum": ["N", "S", "E", "W", "WAIT"]},
+          "notes": {"type": "string"}}}
+    body["output_config"] = %*{"format": {"type": "json_schema", "schema": schema}}
   result.body = $body
 
 proc textOf(client: LlmClient, response: Response, error, url: string):
